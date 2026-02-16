@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ perfume.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            padding: 20px;
+        }
+        .wrapper {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        }
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        h1 {
+            margin-top: 15px;
+        }
+        .notes {
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <img src="/static/{{ perfume.photo }}" alt="{{ perfume.name }}">
+
+    <h1>{{ perfume.name }}</h1>
+    <p><b>Бренд:</b> {{ perfume.brand }}</p>
+    <p><b>Тип:</b> {{ perfume.type }}</p>
+    <p><b>Объём:</b> {{ perfume.volume }}</p>
+
+    <h3>Описание</h3>
+    <p>{{ perfume.description }}</p>
+
+    <h3>Ноты</h3>
+    <div class="notes">
+        <p><b>Верхние:</b> {{ perfume.notes.top }}</p>
+        <p><b>Сердце:</b> {{ perfume.notes.heart }}</p>
+        <p><b>База:</b> {{ perfume.notes.base }}</p>
+    </div>
+
+    <br>
+    <a href="/catalog?tg_id={{ request.args.get('tg_id') }}">← Назад в каталог</a>
+
+</div>
+
+</body>
+</html>

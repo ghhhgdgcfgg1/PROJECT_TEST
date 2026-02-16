@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить товар</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Те же переменные для консистентности */
+        :root {
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --item: #f9fafb;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f3f4f6;
+            --item: #334155;
+            --border: #374151;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', sans-serif;
+            transition: background 0.3s, color 0.3s;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+        /* Стилизация полей ввода под тему */
+        .form-control {
+            background-color: var(--item);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .form-control:focus {
+            background-color: var(--item);
+            color: var(--text);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+        }
+
+        /* Исправление плейсхолдеров и текста в инпутах для темной темы */
+        [data-theme="dark"] .form-control::placeholder { color: #9ca3af; }
+        [data-theme="dark"] .form-label { color: #e5e7eb; }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+
+    <div class="container">
+        <h1>➕ Новый парфюм</h1>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Название</label>
+                <input type="text" name="name" class="form-control" placeholder="Например: Dior Sauvage" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Бренд</label>
+                    <input type="text" name="brand" class="form-control" placeholder="Dior">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Объем (мл)</label>
+                    <input type="text" name="volume" class="form-control" placeholder="100 мл">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Категория</label>
+                <select name="category" class="form-control">
+                    <option value="Для него">Для него</option>
+                    <option value="Для неё">Для неё</option>
+                    <option value="Унисекс">Унисекс</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+    <label class="form-label">Тип аромата</label>
+    <select name="scent_category" class="form-control" multiple>
+        <option value="нишивые">✨ Нишивые</option>
+        <option value="Цветочные">🌸 Цветочные</option>
+        <option value="цитрусовые">🍋 Цитрусовые</option>
+        <option value="древесные">🌳 Древесные</option>
+        <option value="восточные">🔥 Восточные</option>
+        <option value="восточные">🍎 Фруктовый</option>
+        <option value="фужерные">🍷 Фужерные</option>
+        <option value="пряные">🌶️ Пряные</option>
+        <option value="кожаные">🏾 Кожаные</option>
+    </select>
+</div>
+            <div class="mb-3">
+                <label class="form-label">Описание</label>
+                <textarea name="description" class="form-control" rows="4" placeholder="Введите описание аромата..."></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Фото карточки (Главное)</label>
+                <input type="file" name="photo" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Фото описания (Доп)</label>
+                <input type="file" name="photo2" class="form-control">
+            </div>
+
+            <div class="btn-group-custom">
+                <button type="submit" class="btn btn-primary flex-grow-1">Сохранить товар</button>
+                <a href="/admin" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Тот же скрипт для синхронизации темы
+        function applyTheme(theme) {
+            document.body.dataset.theme = theme;
+            const btn = document.getElementById('themeBtn');
+            btn.textContent = theme === 'dark' ? '🌞' : '🌙';
+            localStorage.setItem('theme', theme);
+        }
+
+        function toggleTheme() {
+            const current = document.body.dataset.theme;
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(savedTheme);
+        });
+    </script>
+</body>
+</html>

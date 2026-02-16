@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика</title>
+    <style>
+        :root {
+            --bg: LightBlue;
+            --card: #ffffff;
+            --text: #1f2937;
+            --item: #f9fafb;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #e5e7eb;
+            --item: #334155;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 20px 25px;
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: background 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        .theme-toggle {
+            border: none;
+            background: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: var(--item);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+<div class="container">
+    <div class="header">
+        <h2>📊 Статистика</h2>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <ul>
+        <li>
+            <span>👤 Заходов в бота</span>
+            <span class="value">{{ stats.get('bot_start', 0) }}</span>
+        </li>
+        <li>
+            <span>👀 Просмотров товаров</span>
+            <span class="value">{{ stats.get('view_perfume', 0) }}</span>
+        </li>
+        <li>
+            <span>📦 Заказов</span>
+            <span class="value">{{ stats.get('order', 0) }}</span>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.querySelector('.theme-toggle');
+
+        if (body.dataset.theme === 'dark') {
+            body.dataset.theme = 'light';
+            btn.textContent = '🌙';
+        } else {
+            body.dataset.theme = 'dark';
+            btn.textContent = '🌞';
+        }
+    }
+</script>
+
+</body>
+</html>

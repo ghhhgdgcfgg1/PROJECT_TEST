@@ -1,0 +1,102 @@
+{% extends "layout.html" %}
+
+{% block title %}Личный кабинет - Магазин духов{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-user"></i> Личный кабинет</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-heart"></i> Мои избранные ароматы</h5>
+            </div>
+            <div class="card-body">
+                {% if cards %}
+                <div class="row">
+                    {% for card in cards %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>{{ card.name }}</h6>
+                                <p class="text-muted small">{{ "%.2f"|format(card.price) }} ₽</p>
+                                <button class="btn btn-danger btn-sm" 
+                                        onclick="removeCard({{ card.id }}">
+                                    <i class="fas fa-trash"></i> Удалить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">У вас пока нет избранных ароматов.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-line"></i> Статистика</h5>
+            </div>
+            <div class="card-body">
+                {% if stats %}
+                <p><strong>Просмотрено ароматов:</strong> {{ stats.viewed_products or 0 }}</p>
+                <p><strong>Всего просмотров:</strong> {{ stats.total_views or 0 }}</p>
+                <p><strong>Последний просмотр:</strong> {{ stats.last_view or 'Нет данных' }}</p>
+                {% else %}
+                <p class="text-muted">Статистика пока недоступна.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function removeCard(cardId) {
+    if(confirm('Удалить аромат из избранного?')) {
+        fetch('/api/card/remove/' + cardId, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                location.reload();
+            } else {
+                alert('Ошибка при удалении');
+            }
+        });
+    }
+}
+</script>
+
+<script>
+function toggleCard(cardId) {
+    fetch('/api/card/toggle', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ card_id: cardId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    });
+}
+
+function removeCard(cardId) {
+    if(confirm('Удалить аромат из избранного?')) {
+        fetch('/api/card/remove/' + cardId, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) location.reload();
+        });
+    }
+}
+</script>
+
+
+{% endblock %}

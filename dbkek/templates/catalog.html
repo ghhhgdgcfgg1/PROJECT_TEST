@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог парфюмов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+        }
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.1);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .card h3 {
+            margin: 10px 0 5px;
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            background: #111;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">📂 Каталог ароматов</h2>
+
+<div class="catalog">
+    {% for p in perfumes %}
+    <div class="card">
+        <img src="/static/{{ p.photo }}" alt="{{ p.name }}">
+        <h3>{{ p.name }}</h3>
+        <p><b>Бренд:</b> {{ p.brand }}</p>
+        <p><b>Категория:</b> {{ p.category }}</p>
+
+        <a href="/card/{{ p.id }}?tg_id={{ request.args.get('tg_id') }}">
+            Подробнее →
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
