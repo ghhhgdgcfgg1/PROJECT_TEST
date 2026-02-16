@@ -1249,7 +1249,17 @@ def catalog_card_keyboard(index: int, telegram_id: int):
     kb.adjust(3, 1, 1)
 
     return kb.as_markup()
+def get_detail_photo(perfume):
+    photo2 = perfume.get("photo2")
+    if not photo2:
+        return FSInputFile(NO_IMAGE_PATH)
 
+    path = BASE_DIR / photo2
+    if path.exists():
+        return FSInputFile(path)
+
+    print(f"[WARN] detail photo not found: {path}")
+    return FSInputFile(NO_IMAGE_PATH)
 @dp.callback_query(F.data.startswith("perf_"))
 async def show_perfume(callback: CallbackQuery, state: FSMContext):
     perfume_id = int(callback.data.replace("perf_", ""))
@@ -1275,8 +1285,8 @@ async def show_perfume(callback: CallbackQuery, state: FSMContext):
         return
 
     photo_msg = await callback.message.answer_photo(
-        photo=FSInputFile(photo_path)
-    )
+    photo=get_detail_photo(perfume)
+)
     await state.update_data(order_photo_id=photo_msg.message_id)
 
     # 📝 описание
