@@ -91,7 +91,7 @@ async def safe_edit_text(message, text, reply_markup=None, parse_mode="HTML"):
 async def track(telegram_id, event, value=""):
     async with aiohttp.ClientSession() as session:
         await session.post(
-            "http://127.0.0.1:5000/api/track",
+            f"{FLASK_URL}/api/track",
             json={
                 "telegram_id": telegram_id,
                 "event": event,
