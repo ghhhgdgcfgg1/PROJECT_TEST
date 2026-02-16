@@ -1361,16 +1361,13 @@ async def search_open(callback: CallbackQuery, state: FSMContext):
         origin_index=index,  # Добавляем индекс
         original_card_id=original_card_id  # ID карточки товара для возврата
     )
+    photo = get_photo_input({
+    "photo": perfume.get("photo2")
+})
+    #photo_path = BASE_DIR / perfume["photo2"]
     
-    photo_path = BASE_DIR / perfume["photo2"]
-    if not photo_path.exists():
-        await callback.message.answer("Фото не найдено 😢")
-        await callback.answer()
-        return
-    
-    photo_msg = await callback.message.answer_photo(
-        photo=FSInputFile(photo_path)
-    )
+    photo_msg = await callback.message.answer_photo(photo=photo)
+
     await state.update_data(order_photo_id=photo_msg.message_id)
 
     await callback.message.answer(
